@@ -1,0 +1,36 @@
+## Visual Studio Code / Visual Studio Cache & Configuration
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.dbmdl
+*.lnk
+
+## Build Results (Output Directories)
+[Bb]in/
+[Oo]bj/
+[Xx]64/
+[Xx]88/
+[Aa]rm/
+[Aa]rm64/
+[Ee]xts/
+[Gg]en/
+
+## NuGet Packages
+packages/
+*.nupkg
+# Restore NuGet packages instead of committing them
+!**/packages/repositories.config
+
+## Generated/Run-time Data Files
+appdata.json
+construction_data.json
+SummaryReport.txt
+
+## OS Generated Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

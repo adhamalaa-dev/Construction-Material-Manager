@@ -1,0 +1,180 @@
+﻿<Window x:Class="ConstructionMaterialManager.Windows.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ConstructionMaterialManager.Windows"
+        mc:Ignorable="d"
+        Title="OrdersWindow" 
+        Height="600"
+        Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- FILTER PANEL -->
+        <StackPanel Orientation="Horizontal"
+                    Margin="0,0,0,10">
+
+            <TextBlock Text="Name:"
+                       Margin="45,10,0,10"
+                       VerticalAlignment="Center"/>
+
+            <TextBox x:Name="SearchTextBox"
+                     Width="150"
+                     Margin="5,10,25,10"
+                     TextChanged="FilterChanged"/>
+
+            <TextBlock Text="Category:"
+                       Margin="5"
+                       VerticalAlignment="Center"/>
+
+            <ComboBox x:Name="CategoryFilterComboBox"
+                      Width="120"
+                      Margin="5,10,25,10"
+                      SelectionChanged="FilterChanged"/>
+
+            <TextBlock Text="Status:"
+                       Margin="5"
+                       VerticalAlignment="Center"/>
+
+            <ComboBox x:Name="StatusFilterComboBox"
+                      Width="120"
+                      Margin="5,10,25,10"
+                      SelectionChanged="FilterChanged">
+                <ComboBoxItem Content="All"/>
+                <ComboBoxItem Content="Pending"/>
+                <ComboBoxItem Content="Delivered"/>
+            </ComboBox>
+
+            <TextBlock Text="Date:"
+                       Margin="30,0,0,0"
+                       VerticalAlignment="Center"/>
+
+            <DatePicker x:Name="FromDatePicker"
+                        Margin="5,10,20,10"
+                        SelectedDateChanged="FilterChanged"/>
+
+            <TextBlock Text="To"
+                       Margin="5"
+                       VerticalAlignment="Center"/>
+
+            <DatePicker x:Name="ToDatePicker"
+                        Margin="20,10,20,10"
+                        SelectedDateChanged="FilterChanged"/>
+
+        </StackPanel>
+
+        <DataGrid x:Name="OrdersDataGrid"
+          Grid.Row="1"
+          AutoGenerateColumns="False"
+          IsReadOnly="True"
+          ColumnHeaderStyle="{StaticResource {x:Type DataGridColumnHeader}}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Order #" Binding="{Binding OrderNumber}" Width="65" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Material" Binding="{Binding MaterialName}" Width="*" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="85" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="75" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="55" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Unit Price" Binding="{Binding UnitPrice}" Width="85" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Total" Binding="{Binding Total}" Width="90" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="150" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80" ElementStyle="{StaticResource CenterAlignedColumn}"/>
+
+                <DataGridTemplateColumn Header="Mark Delivered" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Delivered"
+                            Padding="2"
+                            Height="25"
+                            FontSize="11"
+                            Click="MarkDelivered_Click">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Status}" Value="Delivered">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                                <Setter Property="Opacity" Value="0.5"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Delete" Width="60">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Background="Red" 
+                                    Foreground="White"
+                                    Width="26" 
+                                    Height="26" 
+                                    Padding="0" 
+                                    Click="DeleteOrder_Click"
+                                    UseLayoutRounding="True">
+                                <TextBlock Text="&#xE74D;" 
+                                   FontFamily="Segoe MDL2 Assets" 
+                                   FontSize="12"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   TextOptions.TextFormattingMode="Display"/>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Content="Export Summary"
+                Grid.Row="2"
+                Height="35"
+                Margin="0,10,0,0"
+                Background="CadetBlue" 
+                Foreground="Black"
+                Click="ExportSummary_Click"/>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,15,0,0">
+
+            <TextBlock Text="Orders: "
+                       FontWeight="Bold"/>
+
+            <TextBlock x:Name="FilteredCountText"
+                       Margin="5,0"/>
+
+            <TextBlock Text=" | Total: "
+                       FontWeight="Bold"
+                       Margin="20,0,0,0"/>
+
+            <TextBlock x:Name="FilteredTotalText"
+                       Margin="5,0"/>
+
+            <TextBlock Text=" | Pending: "
+                       FontWeight="Bold"
+                       Margin="20,0,0,0"/>
+
+            <TextBlock x:Name="FilteredPendingText"
+                       Margin="5,0"/>
+
+            <TextBlock Text=" | Delivered: "
+                       FontWeight="Bold"
+                       Margin="20,0,0,0"/>
+
+            <TextBlock x:Name="FilteredDeliveredText"
+                       Margin="5,0"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>
